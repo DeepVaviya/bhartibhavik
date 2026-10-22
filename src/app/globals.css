@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
+/* ===== Theme ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --burgundy: #380116;
+  --burgundy-dark: #2a0110;
+  --cream: #fefdfa;
+  --cream-warm: #fffcf9;
+  --gold: #d4a373;
+  --wine: #58000b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-burgundy: #380116;
+  --color-burgundy-dark: #2a0110;
+  --color-cream: #fefdfa;
+  --color-cream-warm: #fffcf9;
+  --color-gold: #d4a373;
+  --color-wine: #58000b;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #380116;
+  color: #fefdfa;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  overflow-x: hidden;
+  margin: 0;
 }
+
+.font-playfair { font-family: var(--font-playfair), "Playfair Display", serif; }
+.font-script { font-family: var(--font-great-vibes), "Great Vibes", cursive; }
+.font-inter { font-family: var(--font-inter), "Inter", sans-serif; }
+
+/* Spinning vinyl */
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin-slow 8s linear infinite; }
+
+/* Rotate text */
+@keyframes rotate-text { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.animate-rotate-text { animation: rotate-text 10s linear infinite; }
+
+/* Pulse doorbell */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(212,163,115,0.3); }
+  50% { box-shadow: 0 0 20px rgba(212,163,115,0.7), 0 0 40px rgba(212,163,115,0.3); }
+}
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* Arrow bounce */
+@keyframes bounce-arrow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(0deg); }
+}
+.animate-bounce-arrow { animation: bounce-arrow 1.5s ease-in-out infinite; }
+
+/* Shimmer placeholder */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.img-placeholder {
+  background: linear-gradient(90deg, rgba(200,200,200,0.1) 25%, rgba(200,200,200,0.2) 50%, rgba(200,200,200,0.1) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Parallax */
+.parallax-bg {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Countdown digits */
+.countdown-digit { font-variant-numeric: tabular-nums; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #2a0110; }
+::-webkit-scrollbar-thumb { background: #d4a373; border-radius: 3px; }
+
+/* Selection */
+::selection { background: rgba(212,163,115,0.4); color: #fefdfa; }
+
+/* Nav active */
+.nav-link { transition: color 0.2s; }
+.nav-link:hover { color: #d4a373; }

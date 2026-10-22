@@ -1,69 +1,82 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import LandingPage from "./components/LandingPage";
+import HeroSection from "./components/HeroSection";
+import InvitationSection from "./components/InvitationSection";
+import DetailsSection from "./components/DetailsSection";
+import TimelineSection from "./components/TimelineSection";
+import LoveStoryPage from "./components/LoveStorySection";
+import RSVPSection from "./components/RSVPSection";
+import CountdownTimer from "./components/CountdownTimer";
+import FooterSection from "./components/FooterSection";
 
 export default function Home() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isInvitationOpen, setIsInvitationOpen] = useState(false);
+  const [isLoveStoryOpen, setIsLoveStoryOpen] = useState(false);
+
+  const handleOpenInvitation = () => {
+    setIsInvitationOpen(true);
+    // Smooth scroll to invitation after a brief delay for the reveal animation
+    setTimeout(() => {
+      const el = document.getElementById("invitation");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }, 300);
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <>
+      {/* Landing overlay — full-screen "Tap Anywhere" */}
+      <AnimatePresence mode="wait">
+        {!isOpen && <LandingPage key="landing" onOpen={() => setIsOpen(true)} />}
+      </AnimatePresence>
+
+      {/* Main wedding website (revealed when landing dismissed) */}
+      <main
+        className="bg-[#380116] min-h-screen w-full overflow-x-hidden"
+        style={{ display: isOpen ? "block" : "none" }}
+      >
+        {/* 1. "We're Getting Married" — Hero with envelope reveal */}
+        <HeroSection onOpenInvitation={handleOpenInvitation} />
+
+        {/* 2–7. Rest of the website — hidden until "CLICK TO OPEN INVITATION" */}
+        <AnimatePresence>
+          {isInvitationOpen && (
+            <motion.div
+              key="invitation-content"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+              {/* 2. Invitation Collage */}
+              <InvitationSection />
+
+              {/* 3. The Details */}
+              <DetailsSection />
+
+              {/* 4. Our Timeline */}
+              <TimelineSection />
+
+              {/* 5. RSVP */}
+              <RSVPSection onOpenLoveStory={() => setIsLoveStoryOpen(true)} />
+
+              {/* 6. Countdown */}
+              <CountdownTimer />
+
+              {/* 7. Footer */}
+              <FooterSection />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </main>
-    </div>
+
+      {/* Love Story — full-page immersive experience, triggered from RSVP */}
+      <LoveStoryPage
+        isOpen={isLoveStoryOpen}
+        onClose={() => setIsLoveStoryOpen(false)}
+      />
+    </>
   );
 }
