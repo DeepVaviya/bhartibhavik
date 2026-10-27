@@ -27,14 +27,7 @@ export const DECOR = {
   ring: "/bg-images/ring.png",
   blackHoleShadow: "/bg-images/black-hole-shadow.png",
   threePhotos: "/bg-images/3%20photos.png",
-  // New decorative assets
-  sparkles: "/bg-images/sparkles.jpg",
-  sideFlowers: "/bg-images/side%20flowers.jpg",
-  centerFlower: "/bg-images/center%20flower.jpg",
-  goldenLily: "/bg-images/golden%20lily.jpg",
   logo: "/bg-images/logo.jpeg",
-  typewriter: "/bg-images/typewriter.png",
-  guideDirection: "/bg-images/guide-direction.jpg",
 } as const;
 
 // ─── Timeline event icons ───

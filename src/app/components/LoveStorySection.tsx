@@ -70,11 +70,6 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
               <Image src={DECOR.flower2} alt="" fill className="object-contain" sizes="208px" />
             </div>
 
-            {/* Sparkles accent */}
-            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-40 sm:w-56 h-16 sm:h-20 pointer-events-none opacity-60 z-10">
-              <Image src={DECOR.sparkles} alt="" fill className="object-contain mix-blend-multiply" sizes="224px" />
-            </div>
-
             {/* Title content */}
             <div className="relative z-20 text-center px-6">
               <motion.span
@@ -136,11 +131,6 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
               SECTION 2 — Chapter 1: The Beginning
               ══════════════════════════════════════════════════════════════ */}
           <section className="relative w-full py-20 sm:py-28 md:py-32 px-4 sm:px-6 overflow-hidden">
-            {/* Golden lily decoration */}
-            <div className="absolute -right-4 top-8 w-20 sm:w-28 h-32 sm:h-44 pointer-events-none opacity-40 z-0">
-              <Image src={DECOR.goldenLily} alt="" fill className="object-contain mix-blend-multiply" sizes="112px" />
-            </div>
-
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(88,0,11,0.3)_0%,_transparent_60%)] pointer-events-none" />
 
             <div className="relative z-10 max-w-4xl mx-auto">
@@ -304,11 +294,6 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
               <Image src={DECOR.flower4} alt="" fill className="object-contain" sizes="192px" />
             </div>
 
-            {/* Side flowers decoration */}
-            <div className="absolute -right-6 top-12 w-24 sm:w-32 h-40 sm:h-52 pointer-events-none opacity-35 z-0">
-              <Image src={DECOR.sideFlowers} alt="" fill className="object-contain mix-blend-multiply" sizes="128px" />
-            </div>
-
             <div className="relative z-10 max-w-4xl mx-auto">
               <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
                 {/* Text */}
@@ -404,13 +389,6 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
               </div>
             </div>
           </section>
-
-          {/* Center flower divider */}
-          <div className="relative w-full flex justify-center py-4">
-            <div className="relative w-20 sm:w-28 h-20 sm:h-28 opacity-50">
-              <Image src={DECOR.centerFlower} alt="" fill className="object-contain mix-blend-multiply" sizes="112px" />
-            </div>
-          </div>
 
           {/* ══════════════════════════════════════════════════════════════
               SECTION 7 — Sign-off

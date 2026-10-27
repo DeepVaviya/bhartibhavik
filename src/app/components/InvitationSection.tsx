@@ -125,28 +125,6 @@ export default function InvitationSection() {
               </div>
             </motion.div>
 
-            {/* Guide direction to play music */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-col items-center lg:items-start self-center lg:self-start lg:ml-6 mb-4"
-            >
-              <div className="relative w-[120px] h-[120px] sm:w-[150px] sm:h-[150px]">
-                <Image
-                  src={DECOR.guideDirection}
-                  alt="Guide: tap the disc to play music"
-                  fill
-                  sizes="150px"
-                  className="object-contain mix-blend-multiply"
-                />
-              </div>
-              <p className="font-inter text-xs sm:text-sm text-[#d4a373] italic text-center lg:text-left mt-1">
-                Hit play... our forever soundtrack begins here.
-              </p>
-            </motion.div>
-
             {/* Polaroid photo with DECOR.envelope behind/underneath */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -164,10 +142,6 @@ export default function InvitationSection() {
                   sizes="(max-width: 768px) 280px, 320px"
                   className="object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.6)]"
                 />
-                {/* Envelope quote requested by client */}
-                <span className="absolute bottom-[30%] left-1/2 -translate-x-1/2 w-[85%] text-center font-inter text-[8px] sm:text-[9px] text-[#58000b]/70 italic leading-tight pointer-events-none select-none z-10">
-                  Warning: Contains a lifetime of love and adventures!
-                </span>
               </div>
 
               {/* Polaroid Photo: white bg, p-2 pb-8, photo(2), -rotate-7, shadow */}
@@ -186,7 +160,7 @@ export default function InvitationSection() {
                   />
                 </div>
                 <p className="mt-3 text-center font-script text-xl sm:text-2xl text-[#58000b] select-none font-bold">
-                  {SONG.portraitMessage}
+                  Forever &amp; Always
                 </p>
               </motion.div>
             </motion.div>
@@ -294,11 +268,11 @@ export default function InvitationSection() {
                   />
                 </div>
 
-                {/* DECOR.seal positioned near bottom of monogram */}
+                {/* DECOR.seal positioned below logo with breathing room */}
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 12 }}
                   transition={{ duration: 0.2 }}
-                  className="relative -mt-6 sm:-mt-8 w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] cursor-pointer"
+                  className="relative mt-5 sm:mt-6 w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] cursor-pointer"
                   onClick={() => {
                     const detailsEl = document.getElementById("details");
                     detailsEl?.scrollIntoView({ behavior: "smooth" });
