@@ -36,6 +36,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.5, duration: 0.5 }}
+            style={{ willChange: 'transform, opacity' }}
             onClick={onClose}
             className="fixed top-5 left-5 z-[70] flex items-center gap-2 px-4 py-2 rounded-full bg-[#2a0110]/80 backdrop-blur-md border border-[#d4a373]/40 text-[#fefdfa]/90 hover:text-[#d4a373] hover:border-[#d4a373] transition-all duration-300 font-inter text-xs uppercase tracking-[0.15em] font-semibold cursor-pointer shadow-lg"
           >
@@ -49,13 +50,13 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
               SECTION 1 — HERO: Full-screen title with couple photo bg
               ══════════════════════════════════════════════════════════════ */}
           <section className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden">
-            {/* Background photo */}
+            {/* Background photo - Critical above-the-fold */}
             <div className="absolute inset-0 z-0">
               <Image
                 src={photo(10)}
                 alt={`${COUPLE.full} together`}
                 fill
-                priority
+                priority={true}
                 className="object-cover scale-105"
                 sizes="100vw"
               />
@@ -64,10 +65,10 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
 
             {/* Floral corners */}
             <div className="absolute -top-4 -left-4 w-32 sm:w-44 md:w-52 h-32 sm:h-44 md:h-52 pointer-events-none opacity-50 z-10">
-              <Image src={DECOR.flower1} alt="" fill className="object-contain" sizes="208px" />
+              <Image src={DECOR.flower1} alt="" fill priority={true} className="object-contain" sizes="208px" />
             </div>
             <div className="absolute -top-4 -right-4 w-32 sm:w-44 md:w-52 h-32 sm:h-44 md:h-52 pointer-events-none opacity-50 z-10">
-              <Image src={DECOR.flower2} alt="" fill className="object-contain" sizes="208px" />
+              <Image src={DECOR.flower2} alt="" fill priority={true} className="object-contain" sizes="208px" />
             </div>
 
             {/* Title content */}
@@ -77,6 +78,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: 0.2 }}
+                style={{ willChange: 'transform, opacity' }}
                 className="block font-inter text-[10px] sm:text-xs tracking-[0.3em] text-[#d4a373] uppercase font-semibold mb-3"
               >
                 How We Met
@@ -87,6 +89,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                style={{ willChange: 'transform, opacity' }}
                 className="font-script text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-[#fefdfa] leading-[0.95] drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]"
               >
                 Our Love Story
@@ -97,6 +100,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.7 }}
+                style={{ willChange: 'transform' }}
                 className="flex items-center justify-center gap-3 mt-5"
               >
                 <span className="w-16 sm:w-24 h-[1px] bg-gradient-to-r from-transparent to-[#d4a373]" />
@@ -111,11 +115,13 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.2, duration: 0.6 }}
+                style={{ willChange: 'opacity' }}
                 className="mt-12"
               >
                 <motion.div
                   animate={{ y: [0, 8, 0] }}
                   transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                  style={{ willChange: 'transform' }}
                   className="flex flex-col items-center gap-1"
                 >
                   <span className="font-inter text-[10px] tracking-[0.25em] uppercase text-[#fefdfa]/50">Scroll</span>
@@ -171,6 +177,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                   whileInView={{ opacity: 1, scale: 1, rotate: 3 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
+                  style={{ willChange: 'transform, opacity' }}
                   className="flex-shrink-0"
                 >
                   <div className="relative w-56 h-72 sm:w-64 sm:h-80 md:w-72 md:h-96 bg-white p-2.5 pb-8 shadow-2xl rounded-sm">
@@ -183,7 +190,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                         sizes="288px"
                       />
                     </div>
-                    <p className="text-center font-script text-stone-700 text-lg mt-2 select-none">Where it began</p>
+                    {/* <p className="text-center font-script text-stone-700 text-lg mt-2 select-none">Where it began</p> */}
                   </div>
                 </motion.div>
               </div>
@@ -237,6 +244,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                   whileInView={{ opacity: 1, scale: 1, rotate: -4 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
+                  style={{ willChange: 'transform, opacity' }}
                   className="flex-shrink-0"
                 >
                   <div className="relative w-56 h-72 sm:w-64 sm:h-80 md:w-72 md:h-96 bg-white p-2.5 pb-8 shadow-2xl rounded-sm">
@@ -249,7 +257,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                         sizes="288px"
                       />
                     </div>
-                    <p className="text-center font-script text-stone-700 text-lg mt-2 select-none">Best friends</p>
+                    {/* <p className="text-center font-script text-stone-700 text-lg mt-2 select-none">Best friends</p> */}
                   </div>
                 </motion.div>
               </div>
@@ -274,6 +282,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1 }}
+                style={{ willChange: 'transform, opacity' }}
                 className="text-center px-6"
               >
                 <p className="font-script text-4xl sm:text-5xl md:text-6xl text-[#fefdfa] drop-shadow-[0_4px_20px_rgba(0,0,0,0.7)]">
@@ -332,6 +341,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                   whileInView={{ opacity: 1, scale: 1, rotate: 2 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.8, delay: 0.2 }}
+                  style={{ willChange: 'transform, opacity' }}
                   className="flex-shrink-0"
                 >
                   <div className="relative w-56 h-72 sm:w-64 sm:h-80 md:w-72 md:h-96 bg-white p-2.5 pb-8 shadow-2xl rounded-sm">
@@ -361,6 +371,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7 }}
+                style={{ willChange: 'transform, opacity' }}
                 className="font-script text-4xl sm:text-5xl text-[#fefdfa] text-center mb-10 drop-shadow-sm"
               >
                 Moments We Cherish
@@ -374,6 +385,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.6, delay: idx * 0.1 }}
+                    style={{ willChange: 'transform, opacity' }}
                     className="group relative aspect-[4/5] overflow-hidden rounded-lg border border-[#d4a373]/20 shadow-lg"
                   >
                     <Image
@@ -446,6 +458,7 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                 onClick={onClose}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.96 }}
+                style={{ willChange: 'transform' }}
                 className="mt-12 inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#d4a373] bg-transparent hover:bg-[#d4a373] text-[#fefdfa] hover:text-[#380116] font-inter text-xs uppercase tracking-[0.2em] font-semibold transition-all duration-300 cursor-pointer shadow-lg"
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

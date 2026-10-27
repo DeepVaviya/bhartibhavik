@@ -1,11 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { DECOR, COUPLE, ALL_EVENTS, VENUE, photo } from "../data/assets";
+import { DECOR, COUPLE, ALL_EVENTS, VENUE, WeddingEvent, photo } from "../data/assets";
+import EventTimelinePage from "./EventTimelinePage";
 
 export default function DetailsSection() {
+  const [selectedEvent, setSelectedEvent] = useState<WeddingEvent | null>(null);
   return (
     <section id="details" className="relative w-full bg-[#380116] text-[#fefdfa] overflow-hidden">
       {/* ── Parallax Header with Silver Tray ── */}
@@ -95,24 +97,34 @@ export default function DetailsSection() {
           {ALL_EVENTS.map((event, idx) => (
             <motion.div
               key={event.name}
+              role="button"
+              tabIndex={0}
+              onClick={() => setSelectedEvent(event)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedEvent(event);
+                }
+              }}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ scale: 1.025, y: -4 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.8, delay: 0.1 * idx }}
-              className="group relative flex flex-col items-center text-center p-6 sm:p-8 rounded-2xl bg-[#2a0110]/60 border border-[#d4a373]/30 backdrop-blur-sm shadow-[0_8px_30px_rgba(0,0,0,0.35)] hover:border-[#d4a373]/60 transition-all duration-300"
+              className="group relative flex flex-col items-center text-center p-6 sm:p-8 rounded-2xl bg-[#2a0110]/70 border border-[#d4a373]/30 backdrop-blur-sm shadow-[0_8px_30px_rgba(0,0,0,0.35)] hover:border-[#d4a373] hover:shadow-[0_12px_36px_rgba(212,163,115,0.2)] transition-all duration-300 cursor-pointer select-none"
             >
-              <div className="absolute top-3 left-3 w-3 h-3 border-t border-l border-[#d4a373]/40" />
-              <div className="absolute top-3 right-3 w-3 h-3 border-t border-r border-[#d4a373]/40" />
-              <div className="absolute bottom-3 left-3 w-3 h-3 border-b border-l border-[#d4a373]/40" />
-              <div className="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-[#d4a373]/40" />
+              <div className="absolute top-3 left-3 w-3 h-3 border-t border-l border-[#d4a373]/40 group-hover:border-[#d4a373] transition-colors" />
+              <div className="absolute top-3 right-3 w-3 h-3 border-t border-r border-[#d4a373]/40 group-hover:border-[#d4a373] transition-colors" />
+              <div className="absolute bottom-3 left-3 w-3 h-3 border-b border-l border-[#d4a373]/40 group-hover:border-[#d4a373] transition-colors" />
+              <div className="absolute bottom-3 right-3 w-3 h-3 border-b border-r border-[#d4a373]/40 group-hover:border-[#d4a373] transition-colors" />
 
               <span className="font-playfair text-[#d4a373] text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase mb-1">
                 {event.label}
               </span>
-              <h4 className="font-playfair text-[#fefdfa] text-xl sm:text-2xl md:text-3xl font-bold tracking-wider uppercase">
+              <h4 className="font-playfair text-[#fefdfa] text-xl sm:text-2xl md:text-3xl font-bold tracking-wider uppercase group-hover:text-[#d4a373] transition-colors">
                 {event.name}
               </h4>
-              <div className="w-12 h-[1px] bg-[#d4a373]/50 my-3" />
+              <div className="w-12 h-[1px] bg-[#d4a373]/50 my-3 group-hover:w-20 transition-all duration-300" />
               <p className="font-playfair text-[#fefdfa] text-lg sm:text-xl font-medium tracking-wide">
                 {event.date}
               </p>
@@ -122,11 +134,19 @@ export default function DetailsSection() {
               <p className="font-inter text-[#fefdfa]/95 text-sm sm:text-base font-medium mt-1">
                 {event.time}
               </p>
+
+              {/* Interactive prompt to view timeline */}
+              <div className="mt-5 pt-3 border-t border-[#d4a373]/20 w-full flex items-center justify-center gap-1.5 text-xs text-[#d4a373] font-inter uppercase tracking-wider group-hover:text-[#fefdfa] transition-colors">
+                <span>View Timeline</span>
+                <svg className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Center Tray with Monogram */}
+        {/* Center Tray with Official Logo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -135,30 +155,44 @@ export default function DetailsSection() {
           className="flex flex-col items-center justify-center mt-12"
         >
           <div className="relative w-[160px] xl:w-[200px] aspect-[1.15/1] flex items-center justify-center">
-            <Image
+            {/* <Image
               src={DECOR.silverTray}
               alt="Ornate silver frame"
               fill
               sizes="200px"
               className="object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)]"
-            />
+            /> */}
             <div className="relative z-10 flex flex-col items-center justify-center text-center p-3 select-none">
-              <span className="font-script text-[#fefdfa] text-2xl xl:text-3xl leading-none drop-shadow">
-                {COUPLE.monogram}
-              </span>
-              <span className="font-playfair text-[#d4a373] text-[10px] xl:text-xs tracking-[0.2em] uppercase mt-1">
-                2027
-              </span>
+              <div className="relative w-16 h-16 sm:w-20 sm:h-20 xl:w-22 xl:h-22 drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+                <Image
+                  src={DECOR.logo}
+                  alt={COUPLE.full}
+                  fill
+                  sizes="88px"
+                  className="object-contain"
+                />
+              </div>
             </div>
           </div>
         </motion.div>
 
-        <div className="mt-16 flex items-center justify-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#d4a373]/60" />
-          <span className="w-2 h-2 rounded-full bg-[#d4a373]/80" />
-          <span className="w-1.5 h-1.5 rounded-full bg-[#d4a373]/60" />
+        {/* Finishing star divider replacing the 3 dots */}
+        <div className="mt-16 flex items-center justify-center gap-3 text-[#d4a373]">
+          <div className="h-[1px] w-16 sm:w-24 md:w-36 bg-gradient-to-r from-transparent to-[#d4a373]" />
+          <svg className="w-5 h-5 drop-shadow-[0_0_8px_rgba(212,163,115,0.6)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+          </svg>
+          <div className="h-[1px] w-16 sm:w-24 md:w-36 bg-gradient-to-l from-transparent to-[#d4a373]" />
         </div>
       </div>
+
+      {/* Dedicated Event Timeline Modal / Page */}
+      <EventTimelinePage
+        isOpen={!!selectedEvent}
+        event={selectedEvent}
+        onClose={() => setSelectedEvent(null)}
+        onSelectEvent={(ev) => setSelectedEvent(ev)}
+      />
     </section>
   );
 }

@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { DECOR, COUPLE, ALL_EVENTS, EVENTS, SONG, photo } from "../data/assets";
+import { DECOR, COUPLE, ALL_EVENTS, SONG, photo } from "../data/assets";
 
 export default function InvitationSection() {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -44,7 +44,7 @@ export default function InvitationSection() {
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
           <clipPath id="invitationHeartClip" clipPathUnits="objectBoundingBox">
-            <path d="M 0.5, 0.85 C 0.5, 0.85 0.08, 0.55 0.08, 0.3 C 0.08, 0.12 0.22, 0.03 0.36, 0.03 C 0.44, 0.03 0.48, 0.1 0.5, 0.16 C 0.52, 0.1 0.56, 0.03 0.64, 0.03 C 0.78, 0.03 0.92, 0.12 0.92, 0.3 C 0.92, 0.55 0.5, 0.85 0.5, 0.85 Z" />
+            <path d="M 0.5, 0.92 C 0.5, 0.92 0.02, 0.62 0.02, 0.32 C 0.02, 0.12 0.18, 0.02 0.35, 0.02 C 0.44, 0.02 0.48, 0.08 0.5, 0.14 C 0.52, 0.08 0.56, 0.02 0.65, 0.02 C 0.82, 0.02 0.98, 0.12 0.98, 0.32 C 0.98, 0.62 0.5, 0.92 0.5, 0.92 Z" />
           </clipPath>
         </defs>
       </svg>
@@ -60,6 +60,7 @@ export default function InvitationSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
+          style={{ willChange: "transform, opacity" }}
           className="flex flex-col items-center text-center mb-10 md:mb-14"
         >
           <span className="font-inter text-xs md:text-sm tracking-[0.3em] uppercase text-[#d4a373] font-semibold">
@@ -87,13 +88,17 @@ export default function InvitationSection() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
+              style={{ willChange: "transform, opacity" }}
               className="relative mb-6 self-center lg:self-start lg:ml-6 cursor-pointer group"
               onClick={toggleMusic}
               title="Click to toggle music playback"
             >
               <div className="relative w-[140px] h-[140px] md:w-[170px] md:h-[170px]">
-                {/* Disc spinning animation */}
-                <div className={`relative w-full h-full rounded-full overflow-hidden shadow-2xl ${isPlaying ? 'animate-spin-slow' : ''}`}>
+                {/* Disc spinning animation with will-change: transform for 60fps GPU rendering */}
+                <div
+                  style={{ willChange: "transform" }}
+                  className={`relative w-full h-full rounded-full overflow-hidden shadow-2xl ${isPlaying ? "animate-spin-slow" : ""}`}
+                >
                   <Image
                     src={DECOR.musicDisc}
                     alt="Spinning vinyl record"
@@ -103,8 +108,11 @@ export default function InvitationSection() {
                   />
                 </div>
 
-                {/* Circular SVG textPath overlay 'TAP TO PLAY' in gold */}
-                <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+                {/* Circular SVG textPath overlay in gold */}
+                <div
+                  style={{ willChange: "transform" }}
+                  className="absolute inset-0 pointer-events-none flex items-center justify-center"
+                >
                   <svg className="w-full h-full animate-rotate-text" viewBox="0 0 160 160">
                     <defs>
                       <path
@@ -131,36 +139,38 @@ export default function InvitationSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.85, delay: 0.2 }}
-              className="relative w-full max-w-[340px] flex items-center justify-center pt-2"
+              style={{ willChange: "transform, opacity" }}
+              className="relative w-full max-w-[420px] flex items-center justify-center pt-2"
             >
               {/* DECOR.envelope behind/under the polaroid */}
-              <div className="absolute -bottom-4 -left-2 w-[280px] sm:w-[320px] h-[200px] sm:h-[220px] pointer-events-none opacity-85 z-0">
+              <div className="absolute -bottom-4 -left-3 w-[330px] sm:w-[380px] md:w-[410px] h-[230px] sm:h-[265px] md:h-[285px] pointer-events-none opacity-85 z-0">
                 <Image
                   src={DECOR.envelope}
                   alt="Vintage open envelope"
                   fill
-                  sizes="(max-width: 768px) 280px, 320px"
+                  sizes="(max-width: 768px) 330px, 410px"
                   className="object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.6)]"
                 />
               </div>
 
-              {/* Polaroid Photo: white bg, p-2 pb-8, photo(2), -rotate-7, shadow */}
+              {/* Polaroid Photo: increased width for prominent display */}
               <motion.div
                 whileHover={{ scale: 1.04, rotate: -4 }}
                 transition={{ duration: 0.3 }}
-                className="relative z-10 w-[200px] sm:w-[220px] bg-white p-2 pb-8 shadow-2xl rounded-sm -rotate-7 border border-stone-200"
+                style={{ willChange: "transform" }}
+                className="relative z-10 w-[260px] sm:w-[290px] md:w-[315px] bg-white p-2.5 pb-8 shadow-2xl rounded-sm -rotate-7 border border-stone-200"
               >
                 <div className="relative w-full aspect-[4/5] overflow-hidden bg-stone-100 shadow-inner">
                   <Image
                     src={photo(2)}
-                    alt="Forever & Always"
+                    alt="Warning: Contains a lifetime of love and adventures!"
                     fill
-                    sizes="220px"
+                    sizes="(max-width: 768px) 290px, 315px"
                     className="object-cover"
                   />
                 </div>
-                <p className="mt-3 text-center font-script text-xl sm:text-2xl text-[#58000b] select-none font-bold">
-                  Forever &amp; Always
+                <p className="mt-3 px-1 text-center font-script text-2xl sm:text-3xl text-[#58000b] select-none font-bold leading-tight">
+                  Warning: Contains a lifetime of love and adventures!
                 </p>
               </motion.div>
             </motion.div>
@@ -178,6 +188,7 @@ export default function InvitationSection() {
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.85, delay: 0.15 }}
+              style={{ willChange: "transform, opacity" }}
               className="flex flex-col items-center w-full"
             >
               {/* Ornate Frame Card Container */}
@@ -193,7 +204,6 @@ export default function InvitationSection() {
                     fill
                     sizes="(max-width: 768px) 340px, 360px"
                     className="object-contain"
-                    priority
                   />
                 </div>
 
@@ -234,6 +244,7 @@ export default function InvitationSection() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.96 }}
+                style={{ willChange: "transform" }}
                 onClick={() => setIsModalOpen(true)}
                 className="mt-6 px-6 py-2.5 rounded-full border border-[#d4a373] bg-[#380116] hover:bg-[#d4a373] text-[#d4a373] hover:text-[#380116] transition-all duration-300 font-inter text-xs tracking-[0.22em] uppercase font-semibold shadow-lg cursor-pointer"
               >
@@ -244,8 +255,8 @@ export default function InvitationSection() {
 
           {/* ─────────────────────────────────────────────────────────────
               RIGHT COLUMN (~25% width):
-              - Monogram 'B B' in font-script, very large (text-8xl+), gold with opacity
-              - DECOR.seal near bottom of monogram
+              - Logo in rose gold with wreath
+              - DECOR.seal positioned below logo with breathing room
               - 'RSVP & DETAILS' text below
              ───────────────────────────────────────────────────────────── */}
           <div className="w-full lg:w-[25%] flex flex-col items-center justify-center text-center mt-4 lg:mt-10">
@@ -254,9 +265,10 @@ export default function InvitationSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.25 }}
+              style={{ willChange: "transform, opacity" }}
               className="flex flex-col items-center"
             >
-              {/* Logo (client-supplied) */}
+              {/* Logo */}
               <div className="relative flex flex-col items-center justify-center">
                 <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
                   <Image
@@ -272,6 +284,7 @@ export default function InvitationSection() {
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 12 }}
                   transition={{ duration: 0.2 }}
+                  style={{ willChange: "transform" }}
                   className="relative mt-5 sm:mt-6 w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] cursor-pointer"
                   onClick={() => {
                     const detailsEl = document.getElementById("details");
@@ -316,16 +329,17 @@ export default function InvitationSection() {
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.85, delay: 0.3 }}
+          style={{ willChange: "transform, opacity" }}
           className="w-full flex items-center justify-start mt-10 md:mt-14 pl-2 sm:pl-4 relative"
         >
           <div className="relative flex items-center">
             {/* Decorative Heart Asset in background */}
-            <div className="absolute -left-6 -top-6 w-36 h-36 sm:w-44 sm:h-44 opacity-40 pointer-events-none z-0">
+            <div className="absolute -left-8 -top-8 w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 opacity-50 pointer-events-none z-0">
               <Image
                 src={DECOR.heart1}
                 alt="Heart decoration"
                 fill
-                sizes="180px"
+                sizes="(max-width: 768px) 224px, 256px"
                 className="object-contain"
               />
             </div>
@@ -334,10 +348,11 @@ export default function InvitationSection() {
             <motion.div
               whileHover={{ scale: 1.08, zIndex: 30 }}
               transition={{ duration: 0.25 }}
-              className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 -rotate-6 z-10 drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)] cursor-pointer"
+              style={{ willChange: "transform" }}
+              className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 -rotate-6 z-10 drop-shadow-[0_12px_28px_rgba(0,0,0,0.65)] cursor-pointer"
             >
               <div
-                className="w-full h-full overflow-hidden bg-stone-900 border-2 border-[#d4a373]/40"
+                className="w-full h-full overflow-hidden bg-stone-900 border-2 border-[#d4a373]/60 shadow-inner"
                 style={{
                   clipPath: "url(#invitationHeartClip)",
                 }}
@@ -347,8 +362,8 @@ export default function InvitationSection() {
                     src={photo(3)}
                     alt="Bharti & Bhavik Romance"
                     fill
-                    sizes="160px"
-                    className="object-cover"
+                    sizes="(max-width: 768px) 176px, 192px"
+                    className="object-cover object-[center_34%] scale-105"
                   />
                 </div>
               </div>
@@ -358,10 +373,11 @@ export default function InvitationSection() {
             <motion.div
               whileHover={{ scale: 1.08, zIndex: 30 }}
               transition={{ duration: 0.25 }}
-              className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rotate-12 -ml-8 sm:-ml-10 z-20 drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)] cursor-pointer"
+              style={{ willChange: "transform" }}
+              className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 rotate-12 -ml-10 sm:-ml-12 z-20 drop-shadow-[0_12px_28px_rgba(0,0,0,0.65)] cursor-pointer"
             >
               <div
-                className="w-full h-full overflow-hidden bg-stone-900 border-2 border-[#d4a373]/40"
+                className="w-full h-full overflow-hidden bg-stone-900 border-2 border-[#d4a373]/60 shadow-inner"
                 style={{
                   clipPath: "url(#invitationHeartClip)",
                 }}
@@ -371,8 +387,8 @@ export default function InvitationSection() {
                     src={photo(4)}
                     alt="Bharti & Bhavik Loving Memory"
                     fill
-                    sizes="160px"
-                    className="object-cover"
+                    sizes="(max-width: 768px) 176px, 192px"
+                    className="object-cover object-[center_86%] scale-105"
                   />
                 </div>
               </div>
@@ -398,6 +414,7 @@ export default function InvitationSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               transition={{ duration: 0.3 }}
+              style={{ willChange: "transform, opacity" }}
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-lg bg-[#380116] border-2 border-[#d4a373] rounded-2xl p-6 sm:p-8 text-center shadow-2xl text-[#fefdfa]"
             >
@@ -435,7 +452,7 @@ export default function InvitationSection() {
 
               <div className="bg-[#2a0110] p-4 rounded-xl border border-[#d4a373]/40 text-xs sm:text-sm space-y-2 mb-6 text-left">
                 {ALL_EVENTS.map((event, idx) => (
-                  <div key={event.name} className={`${idx < ALL_EVENTS.length - 1 ? 'border-b border-[#d4a373]/20 pb-2' : 'pt-1'}`}>
+                  <div key={event.name} className={`${idx < ALL_EVENTS.length - 1 ? "border-b border-[#d4a373]/20 pb-2" : "pt-1"}`}>
                     <p className="font-semibold text-[#d4a373]">{event.name}</p>
                     <p className="text-[#fefdfa]/80 text-[11px] sm:text-xs">{event.date} • {event.time}</p>
                   </div>

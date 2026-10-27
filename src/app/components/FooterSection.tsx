@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { DECOR, COUPLE, PALETTE, photo } from "../data/assets";
+import { DECOR, COUPLE, photo } from "../data/assets";
 
 export default function FooterSection() {
   const scrollToTop = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -70,81 +70,24 @@ export default function FooterSection() {
 
       {/* ── Main Footer Content ── */}
       <div className="max-w-4xl mx-auto px-6 py-16 sm:py-20 md:py-24 flex flex-col items-center text-center relative z-20">
-        {/* 2. Other Details Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="w-full flex flex-col items-center mb-14"
-        >
-          <h2 className="font-script text-5xl sm:text-6xl md:text-7xl text-[#fefdfa] tracking-wide mb-3">
-            Other Details
-          </h2>
-          <div className="flex items-center justify-center gap-3 w-full max-w-xs my-2">
-            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#d4a373] to-[#d4a373]/80" />
-            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#d4a373]">
-              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
-            </svg>
-            <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#d4a373] to-[#d4a373]/80" />
-          </div>
-        </motion.div>
-
-        {/* 3. Dress Code */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="flex flex-col items-center max-w-2xl w-full mb-16"
-        >
-          <h3 className="font-playfair uppercase tracking-[0.25em] font-bold text-xl sm:text-2xl text-[#fefdfa] mb-4">
-            DRESS CODE
-          </h3>
-          <p className="font-inter text-sm sm:text-base leading-relaxed text-[#fefdfa]/90 max-w-xl mx-auto mb-8 font-light">
-            Wear what makes you feel your absolute best. For the Cocktail, think
-            chic and celebratory; formal Indian or Western works perfectly. For the
-            Wedding, suit up formal/traditional for a timeless look.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-6">
-            {PALETTE.map((swatch, idx) => (
-              <motion.div
-                key={swatch.hex + idx}
-                whileHover={{ scale: 1.15, y: -3 }}
-                transition={{ type: "spring", stiffness: 350, damping: 20 }}
-                className="group relative"
-              >
-                <div
-                  style={{ backgroundColor: swatch.hex }}
-                  className="w-10 h-10 sm:w-12 sm:h-12 rounded-md shadow-lg border border-white/20 cursor-pointer"
-                  title={`${swatch.label} (${swatch.hex})`}
-                />
-                <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/80 px-2 py-0.5 text-[10px] font-inter text-[#fefdfa] opacity-0 transition-opacity group-hover:opacity-100 shadow">
-                  {swatch.label}
-                </span>
-              </motion.div>
-            ))}
-          </div>
-
-          <p className="font-inter italic text-xs sm:text-sm text-[#fefdfa]/75 max-w-md">
-            Please try and avoid wearing all red in celebration of the couple.
-          </p>
-        </motion.div>
-
-        {/* 4. Large Monogram */}
+        {/* Official Logo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.2 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          style={{ willChange: "transform, opacity" }}
           className="relative my-8 sm:my-10 flex items-center justify-center select-none"
         >
-          <div className="absolute w-44 h-44 rounded-full bg-[#d4a373]/10 blur-3xl pointer-events-none" />
-          <div className="relative font-script text-8xl sm:text-9xl md:text-[11rem] leading-none text-[#fefdfa]/90 tracking-tight drop-shadow-[0_6px_20px_rgba(0,0,0,0.4)]">
-            <span className="inline-block transform -translate-x-3 sm:-translate-x-4 rotate-[-4deg]">B</span>
-            <span className="inline-block transform translate-x-1 sm:translate-x-2 text-[#d4a373] rotate-[4deg]">&amp;</span>
-            <span className="inline-block transform -translate-x-1 sm:-translate-x-2 rotate-[-2deg]">B</span>
+          <div className="absolute w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-[#d4a373]/10 blur-3xl pointer-events-none" />
+          <div className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 drop-shadow-[0_6px_24px_rgba(0,0,0,0.5)]">
+            <Image
+              src={DECOR.logo}
+              alt={COUPLE.full}
+              fill
+              className="object-contain"
+              sizes="(max-width: 640px) 144px, (max-width: 768px) 176px, 208px"
+            />
           </div>
         </motion.div>
 
@@ -178,11 +121,8 @@ export default function FooterSection() {
           <span className="font-playfair uppercase tracking-[0.25em] text-xs sm:text-sm text-[#d4a373] font-semibold">
             WITH LOVE
           </span>
-          <span className="font-playfair italic text-3xl sm:text-4xl md:text-5xl text-[#d4a373] py-1 tracking-wide font-medium drop-shadow-[0_2px_8px_rgba(212,163,115,0.3)]">
+          <span className="font-script text-4xl sm:text-5xl md:text-6xl text-[#d4a373] py-1 tracking-wide drop-shadow-[0_2px_12px_rgba(212,163,115,0.4)]">
             {COUPLE.brideFamily} · {COUPLE.groomFamily}
-          </span>
-          <span className="font-playfair uppercase tracking-[0.2em] text-xs sm:text-sm text-[#d4a373] font-medium">
-            Families
           </span>
         </motion.div>
 
@@ -192,7 +132,7 @@ export default function FooterSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="mb-6"
+          className="mb-8"
         >
           <a
             href="#married"
@@ -205,6 +145,15 @@ export default function FooterSection() {
             <span>GO BACK</span>
           </a>
         </motion.div>
+
+        {/* Finishing star divider concluding the website */}
+        <div className="flex items-center justify-center gap-3 text-[#d4a373] w-full max-w-xs mt-2 mb-2 select-none">
+          <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#d4a373]" />
+          <svg className="w-4 h-4 text-[#d4a373] drop-shadow-[0_0_8px_rgba(212,163,115,0.5)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+          </svg>
+          <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#d4a373]" />
+        </div>
       </div>
 
     </footer>
