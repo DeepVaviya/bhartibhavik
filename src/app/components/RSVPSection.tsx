@@ -106,7 +106,7 @@ export default function RSVPSection({ onOpenLoveStory }: RSVPSectionProps) {
               </h2>
 
               <p className="font-inter text-[10px] sm:text-xs text-[#6e2b39] max-w-[230px] mt-1 mb-3 font-normal leading-relaxed">
-                Please celebrate with {COUPLE.bride} &amp; {COUPLE.groom} on November 01, 2026
+                Please celebrate with {COUPLE.bride} &amp; {COUPLE.groom} on February 10, 2027
               </p>
 
               {/* 'CLICK HERE' Action Button */}
@@ -387,7 +387,7 @@ export default function RSVPSection({ onOpenLoveStory }: RSVPSectionProps) {
                   RSVP Confirmation
                 </h3>
                 <p className="font-inter text-xs sm:text-sm text-stone-600 mt-1">
-                  {COUPLE.full}&apos;s Wedding — November 01, 2026
+                  {COUPLE.full}&apos;s Wedding — February 10, 2027
                 </p>
               </div>
 

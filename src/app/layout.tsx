@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Great_Vibes, Inter } from "next/font/google";
+import { Playfair_Display, Great_Vibes, Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -20,6 +20,12 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   title: "Bharti & Bhavik Wedding Invitation",
   description:
@@ -34,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${greatVibes.variable} ${inter.variable} antialiased`}
+      className={`${playfair.variable} ${greatVibes.variable} ${inter.variable} ${cormorant.variable} antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

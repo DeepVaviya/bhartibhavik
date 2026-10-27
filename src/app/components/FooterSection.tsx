@@ -178,7 +178,7 @@ export default function FooterSection() {
           <span className="font-playfair uppercase tracking-[0.25em] text-xs sm:text-sm text-[#d4a373] font-semibold">
             WITH LOVE
           </span>
-          <span className="font-script text-4xl sm:text-5xl md:text-6xl text-[#fefdfa] py-1">
+          <span className="font-cormorant text-4xl sm:text-5xl md:text-6xl text-[#d4a373] py-1 tracking-wide font-semibold italic drop-shadow-[0_2px_8px_rgba(212,163,115,0.3)]">
             {COUPLE.brideFamily} · {COUPLE.groomFamily}
           </span>
           <span className="font-playfair uppercase tracking-[0.2em] text-xs sm:text-sm text-[#fefdfa]/80 font-medium">

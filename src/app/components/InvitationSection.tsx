@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { DECOR, COUPLE, EVENTS, photo } from "../data/assets";
+import { DECOR, COUPLE, ALL_EVENTS, EVENTS, SONG, photo } from "../data/assets";
 
 export default function InvitationSection() {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -114,7 +114,7 @@ export default function InvitationSection() {
                     </defs>
                     <text className="font-playfair text-[9px] uppercase fill-[#d4a373] tracking-[0.24em] font-semibold">
                       <textPath href="#vinylCirclePath" startOffset="50%" textAnchor="middle">
-                        {isPlaying ? "♪ PLAYING NOW • TAP TO PAUSE ♪" : "★ TAP TO PLAY • TAP TO PLAY ★"}
+                        {isPlaying ? `♪ ${SONG.title} • ${SONG.artist} ♪` : "★ TAP TO PLAY • TAP TO PLAY ★"}
                       </textPath>
                     </text>
                   </svg>
@@ -123,6 +123,28 @@ export default function InvitationSection() {
                 {/* Center vinyl center hole accent */}
                 <div className="absolute inset-0 m-auto w-3.5 h-3.5 rounded-full bg-[#380116] border border-[#d4a373] pointer-events-none z-10" />
               </div>
+            </motion.div>
+
+            {/* Guide direction to play music */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="flex flex-col items-center lg:items-start self-center lg:self-start lg:ml-6 mb-4"
+            >
+              <div className="relative w-[120px] h-[120px] sm:w-[150px] sm:h-[150px]">
+                <Image
+                  src={DECOR.guideDirection}
+                  alt="Guide: tap the disc to play music"
+                  fill
+                  sizes="150px"
+                  className="object-contain mix-blend-multiply"
+                />
+              </div>
+              <p className="font-inter text-xs sm:text-sm text-[#d4a373] italic text-center lg:text-left mt-1">
+                Hit play... our forever soundtrack begins here.
+              </p>
             </motion.div>
 
             {/* Polaroid photo with DECOR.envelope behind/underneath */}
@@ -142,6 +164,10 @@ export default function InvitationSection() {
                   sizes="(max-width: 768px) 280px, 320px"
                   className="object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.6)]"
                 />
+                {/* Envelope quote requested by client */}
+                <span className="absolute bottom-[30%] left-1/2 -translate-x-1/2 w-[85%] text-center font-inter text-[8px] sm:text-[9px] text-[#58000b]/70 italic leading-tight pointer-events-none select-none z-10">
+                  Warning: Contains a lifetime of love and adventures!
+                </span>
               </div>
 
               {/* Polaroid Photo: white bg, p-2 pb-8, photo(2), -rotate-7, shadow */}
@@ -160,7 +186,7 @@ export default function InvitationSection() {
                   />
                 </div>
                 <p className="mt-3 text-center font-script text-xl sm:text-2xl text-[#58000b] select-none font-bold">
-                  Forever &amp; Always
+                  {SONG.portraitMessage}
                 </p>
               </motion.div>
             </motion.div>
@@ -220,11 +246,11 @@ export default function InvitationSection() {
                   {/* Dates & Location in font-playfair, uppercase, wine color */}
                   <div className="flex flex-col items-center gap-1 pb-2">
                     <p className="font-playfair text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold text-[#58000b]">
-                      30 Oct &amp; 01 Nov 2026
+                      08 Feb &amp; 10 Feb 2027
                     </p>
                     <div className="w-6 h-[1px] bg-[#58000b]/30 my-0.5" />
                     <p className="font-playfair text-[11px] sm:text-xs uppercase tracking-[0.22em] text-[#58000b] font-medium">
-                      New Delhi
+                      Mumbai
                     </p>
                   </div>
                 </div>
@@ -256,11 +282,17 @@ export default function InvitationSection() {
               transition={{ duration: 0.8, delay: 0.25 }}
               className="flex flex-col items-center"
             >
-              {/* Monogram 'B B' */}
+              {/* Logo (client-supplied) */}
               <div className="relative flex flex-col items-center justify-center">
-                <span className="font-script text-8xl sm:text-9xl md:text-[10rem] lg:text-[11rem] leading-none text-[#d4a373]/80 select-none drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
-                  B B
-                </span>
+                <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
+                  <Image
+                    src={DECOR.logo}
+                    alt="B & B Monogram Logo"
+                    fill
+                    sizes="(max-width: 768px) 160px, 224px"
+                    className="object-contain"
+                  />
+                </div>
 
                 {/* DECOR.seal positioned near bottom of monogram */}
                 <motion.div
@@ -428,16 +460,12 @@ export default function InvitationSection() {
               </p>
 
               <div className="bg-[#2a0110] p-4 rounded-xl border border-[#d4a373]/40 text-xs sm:text-sm space-y-2 mb-6 text-left">
-                <div className="flex justify-between items-start border-b border-[#d4a373]/20 pb-2">
-                  <div>
-                    <p className="font-semibold text-[#d4a373]">{EVENTS.cocktail.name}</p>
-                    <p className="text-[#fefdfa]/80 text-[11px] sm:text-xs">{EVENTS.cocktail.date} • {EVENTS.cocktail.time}</p>
+                {ALL_EVENTS.map((event, idx) => (
+                  <div key={event.name} className={`${idx < ALL_EVENTS.length - 1 ? 'border-b border-[#d4a373]/20 pb-2' : 'pt-1'}`}>
+                    <p className="font-semibold text-[#d4a373]">{event.name}</p>
+                    <p className="text-[#fefdfa]/80 text-[11px] sm:text-xs">{event.date} • {event.time}</p>
                   </div>
-                </div>
-                <div className="pt-1">
-                  <p className="font-semibold text-[#d4a373]">{EVENTS.wedding.name}</p>
-                  <p className="text-[#fefdfa]/80 text-[11px] sm:text-xs">{EVENTS.wedding.date} • {EVENTS.wedding.time}</p>
-                </div>
+                ))}
               </div>
 
               <button

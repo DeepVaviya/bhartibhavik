@@ -10,7 +10,7 @@ export const DECOR = {
   silverTray: "/bg-images/silver-tray.png",
   tray: "/bg-images/tray.png",
   trayButton: "/bg-images/tray-button.png",
-  seal: "/bg-images/seal.png",
+  seal: "/bg-images/stamp.jpg",
   heart1: "/bg-images/heart1.png",
   heartLocket: "/bg-images/heart-locket.png",
   purpleHeart: "/bg-images/purple-heart.png",
@@ -27,6 +27,14 @@ export const DECOR = {
   ring: "/bg-images/ring.png",
   blackHoleShadow: "/bg-images/black-hole-shadow.png",
   threePhotos: "/bg-images/3%20photos.png",
+  // New decorative assets
+  sparkles: "/bg-images/sparkles.jpg",
+  sideFlowers: "/bg-images/side%20flowers.jpg",
+  centerFlower: "/bg-images/center%20flower.jpg",
+  goldenLily: "/bg-images/golden%20lily.jpg",
+  logo: "/bg-images/logo.jpeg",
+  typewriter: "/bg-images/typewriter.png",
+  guideDirection: "/bg-images/guide-direction.jpg",
 } as const;
 
 // ─── Timeline event icons ───
@@ -42,6 +50,9 @@ export const ICONS = {
 // ─── Numbered wedding photographs ───
 export const photo = (n: number) => `/images/${n}.jpeg`;
 
+// Total number of available couple photos
+export const TOTAL_PHOTOS = 21;
+
 // ─── Couple & Family Info ───
 export const COUPLE = {
   bride: "Bharti",
@@ -52,29 +63,78 @@ export const COUPLE = {
   groomFamily: "Vaviya Family",
 } as const;
 
+// ─── Venue (same for all events) ───
+export const VENUE = {
+  name: "Seven Eleven Club",
+  address:
+    "Seven Eleven Club, Kanakia Road, opposite Rahul International School, Kanakia Park, Mira Road East, Mira Bhayandar, Mumbai, Maharashtra 401107",
+  mapsUrl:
+    "https://maps.google.com/?q=Seven+Eleven+Club,+Kanakia+Road,+Mira+Road+East,+Mumbai",
+} as const;
+
 // ─── Event details ───
 export const EVENTS = {
-  cocktail: {
-    label: "Celebration",
-    name: "COCKTAIL",
-    date: "October 30, 2026",
-    day: "Friday",
-    time: "8 PM at Upper Hse by Tivoli",
-    address:
-      "Farm No.1, Sultanpur Estate, Mandi Rd, Westend DLF Chhatarpur Farms, DLF Farms, New Delhi - 110030",
-    mapsUrl:
-      "https://maps.google.com/?q=Farm+No.1,+Sultanpur+Estate,+Mandi+Rd,+Westend+DLF+Chhatarpur+Farms,+DLF+Farms,+New+Delhi+-+110030",
+  haldiCarnival: {
+    label: "Haldi & Carnival",
+    name: "HALDI & CARNIVAL",
+    date: "February 08, 2027",
+    day: "Monday",
+    time: "12 PM onwards",
+    address: VENUE.address,
+    mapsUrl: VENUE.mapsUrl,
+  },
+  garbaNight: {
+    label: "Garba Night",
+    name: "GARBA NIGHT",
+    date: "February 08, 2027",
+    day: "Monday",
+    time: "7 PM onwards",
+    address: VENUE.address,
+    mapsUrl: VENUE.mapsUrl,
+  },
+  engagement: {
+    label: "Engagement",
+    name: "ENGAGEMENT",
+    date: "February 09, 2027",
+    day: "Tuesday",
+    time: "7 AM",
+    address: VENUE.address,
+    mapsUrl: VENUE.mapsUrl,
+  },
+  sangeetNight: {
+    label: "Sangeet Night",
+    name: "SANGEET NIGHT",
+    date: "February 09, 2027",
+    day: "Tuesday",
+    time: "7 PM onwards",
+    address: VENUE.address,
+    mapsUrl: VENUE.mapsUrl,
   },
   wedding: {
     label: "Auspicious Union",
     name: "WEDDING",
-    date: "November 01, 2026",
-    day: "Sunday",
-    time: "6 PM at Sanskriti Greens",
-    address: "Bandh Rd, Jaunapur, New Delhi 110030",
-    mapsUrl:
-      "https://maps.google.com/?q=Bandh+Rd,+Jaunapur,+New+Delhi+110030",
+    date: "February 10, 2027",
+    day: "Wednesday",
+    time: "4 PM",
+    address: VENUE.address,
+    mapsUrl: VENUE.mapsUrl,
   },
+} as const;
+
+// Helper: all events as an array for iteration
+export const ALL_EVENTS = [
+  EVENTS.haldiCarnival,
+  EVENTS.garbaNight,
+  EVENTS.engagement,
+  EVENTS.sangeetNight,
+  EVENTS.wedding,
+] as const;
+
+// ─── Song / Music ───
+export const SONG = {
+  title: "Those Eyes",
+  artist: "New West",
+  portraitMessage: "Hit play... our forever soundtrack begins here.",
 } as const;
 
 // ─── Timeline data ───

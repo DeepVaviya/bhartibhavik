@@ -103,7 +103,7 @@ export default function LandingPage({ onOpen }: LandingPageProps) {
           initial={{ opacity: 0, y: 20, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="font-script text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-[#fefdfa] leading-[0.95] tracking-wide drop-shadow-[0_4px_20px_rgba(0,0,0,0.4)]"
+          className="font-script text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-[#d4a373] leading-[0.95] tracking-wide drop-shadow-[0_4px_20px_rgba(0,0,0,0.4)]"
         >
           {COUPLE.bride}
           <span className="block text-[#d4a373] text-4xl sm:text-5xl md:text-6xl my-1 sm:my-2">&amp;</span>
@@ -120,12 +120,12 @@ export default function LandingPage({ onOpen }: LandingPageProps) {
           <div className="flex items-center gap-3 text-[#fefdfa]/80">
             <span className="w-8 h-[1px] bg-[#d4a373]/50" />
             <span className="font-playfair text-sm sm:text-base tracking-[0.2em] uppercase">
-              01 · November · 2026
+              10 · February · 2027
             </span>
             <span className="w-8 h-[1px] bg-[#d4a373]/50" />
           </div>
           <p className="font-inter text-xs sm:text-sm text-[#fefdfa]/60 mt-1.5 tracking-wider">
-            New Delhi
+            Mumbai
           </p>
         </motion.div>
 

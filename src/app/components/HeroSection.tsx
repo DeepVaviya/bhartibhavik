@@ -66,7 +66,7 @@ export default function HeroSection({ onOpenInvitation }: HeroSectionProps) {
           initial={{ opacity: 0, y: -15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="font-script text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#fefdfa] mb-6 sm:mb-8 md:mb-10 text-center leading-tight drop-shadow-sm"
+          className="font-script text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#d4a373] mb-6 sm:mb-8 md:mb-10 text-center leading-tight drop-shadow-sm"
         >
           {COUPLE.full}
         </motion.h1>
@@ -115,7 +115,7 @@ export default function HeroSection({ onOpenInvitation }: HeroSectionProps) {
               </div>
               {/* Handwritten Wedding Date */}
               <p className="text-center font-script text-stone-800 text-xl sm:text-2xl mt-2.5 select-none tracking-wide">
-                01.11.2026
+                10.02.2027
               </p>
             </div>
           </motion.div>
@@ -151,6 +151,22 @@ export default function HeroSection({ onOpenInvitation }: HeroSectionProps) {
             fill
             className="object-contain drop-shadow"
             sizes="56px"
+          />
+        </motion.div>
+
+        {/* Typewriter decorative asset (client-supplied) */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 1.3, duration: 0.7 }}
+          className="mt-4 relative w-[80px] h-[60px] sm:w-[100px] sm:h-[75px] opacity-80"
+        >
+          <Image
+            src={DECOR.typewriter}
+            alt="Typewriter"
+            fill
+            className="object-contain drop-shadow-lg"
+            sizes="100px"
           />
         </motion.div>
 
