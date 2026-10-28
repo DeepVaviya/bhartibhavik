@@ -392,7 +392,13 @@ export default function LoveStoryPage({ isOpen, onClose }: LoveStoryPageProps) {
                       src={photo(num)}
                       alt={`${COUPLE.full} - Memory ${idx + 1}`}
                       fill
-                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      className={`object-cover transition-transform duration-700 group-hover:scale-110 ${
+                        num === 21
+                          ? '[object-position:center_top]'
+                          : num === 16
+                          ? '[object-position:center_top]'
+                          : 'object-center'
+                      }`}
                       sizes="(max-width: 768px) 50vw, 33vw"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#380116]/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

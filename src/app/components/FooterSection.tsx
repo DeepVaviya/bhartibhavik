@@ -15,17 +15,17 @@ export default function FooterSection() {
 
   return (
     <footer className="w-full bg-[#380116] text-[#fefdfa] overflow-hidden relative selection:bg-[#d4a373]/30">
-      {/* ── 1. Transition Image ── */}
-      <section className="relative w-full h-72 sm:h-80 md:h-[420px] flex flex-col items-center justify-between overflow-hidden">
+      {/* ── 1. Transition Image (Expanded on Desktop for prominent cinematic view) ── */}
+      <section className="relative w-full h-72 sm:h-80 md:h-[540px] lg:h-[620px] flex flex-col items-center justify-between overflow-hidden">
         <div className="absolute inset-0 bg-gray-800 z-0">
           <Image
             src={photo(6)}
             alt={`${COUPLE.full} - Celebration`}
             fill
             sizes="100vw"
-            className="object-cover object-center brightness-[0.85]"
+            className="object-cover [object-position:center_15%] md:[object-position:center_20%] brightness-[0.88]"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#380116] via-black/25 to-[#380116] z-10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#380116] via-black/25 to-[#380116] md:bg-[linear-gradient(to_bottom,#380116_0%,rgba(56,1,22,0.6)_5%,transparent_18%,transparent_80%,rgba(56,1,22,0.85)_93%,#380116_100%)] z-10" />
         </div>
 
         <div className="relative z-20 w-full flex justify-center pointer-events-none -mt-1">
@@ -65,7 +65,7 @@ export default function FooterSection() {
           </motion.div>
         </motion.div>
 
-        <div className="relative z-20 w-full h-12 bg-gradient-to-t from-[#380116] to-transparent pointer-events-none" />
+        <div className="relative z-20 w-full h-12 md:h-20 lg:h-24 bg-gradient-to-t from-[#380116] to-transparent pointer-events-none" />
       </section>
 
       {/* ── Main Footer Content ── */}

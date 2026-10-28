@@ -34,6 +34,23 @@ body {
 .font-script { font-family: "Great Vibes", var(--font-great-vibes), cursive; }
 .font-inter { font-family: var(--font-inter), "Inter", sans-serif; }
 .font-cormorant { font-family: var(--font-cormorant), "Cormorant Garamond", serif; }
+.font-lucida { font-family: "Lucida Calligraphy", "Lucida Bright", "Lucida Handwriting", "Lucida Sans Unicode", "Lucida Grande", Lucida, cursive, serif; }
+
+@font-face {
+  font-family: "Lucida Calligraphy";
+  src: url("/fonts/LucidaCalligraphy.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lucida Bright";
+  src: url("/fonts/LucidaBright.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Spinning vinyl */
 @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

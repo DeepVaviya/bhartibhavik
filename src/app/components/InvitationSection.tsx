@@ -158,19 +158,19 @@ export default function InvitationSection() {
                 whileHover={{ scale: 1.04, rotate: -4 }}
                 transition={{ duration: 0.3 }}
                 style={{ willChange: "transform" }}
-                className="relative z-10 w-[260px] sm:w-[290px] md:w-[315px] bg-white p-2.5 pb-8 shadow-2xl rounded-sm -rotate-7 border border-stone-200"
+                className="relative z-10 w-[260px] sm:w-[290px] md:w-[315px] bg-white p-2.5 pb-6 sm:pb-8 shadow-2xl rounded-sm -rotate-7 border border-stone-200"
               >
                 <div className="relative w-full aspect-[4/5] overflow-hidden bg-stone-100 shadow-inner">
                   <Image
                     src={photo(2)}
-                    alt="Warning: Contains a lifetime of love and adventures!"
+                    alt={`${COUPLE.full} celebration`}
                     fill
                     sizes="(max-width: 768px) 290px, 315px"
                     className="object-cover"
                   />
                 </div>
-                <p className="mt-3 px-1 text-center font-script text-2xl sm:text-3xl text-[#58000b] select-none font-bold leading-tight">
-                  Warning: Contains a lifetime of love and adventures!
+                <p className="mt-2.5 text-center font-script text-stone-800 text-xl sm:text-2xl select-none tracking-wide">
+                  10.02.2027
                 </p>
               </motion.div>
             </motion.div>
@@ -194,7 +194,19 @@ export default function InvitationSection() {
               {/* Ornate Frame Card Container */}
               <div className="relative w-[300px] sm:w-[340px] md:w-[360px] aspect-[0.68/1] flex items-center justify-center drop-shadow-[0_20px_35px_rgba(0,0,0,0.65)]">
                 {/* Inner cream parchment background so #58000b wine text is highly legible */}
-                <div className="absolute inset-[8%] bg-[#fffcf9] rounded-lg shadow-inner z-0" />
+                <div className="absolute inset-[8%] bg-[#fffcf9] rounded-lg shadow-inner z-0 overflow-hidden" />
+
+                {/* Top Flower Decoration at top of plain white background (Natural aspect ratio, prominent & dark golden) */}
+                <div className="absolute top-[8%] left-1/2 -translate-x-1/2 w-[78%] sm:w-[82%] aspect-[600/298] max-h-[85px] sm:max-h-[96px] pointer-events-none z-15">
+                  <Image
+                    src={DECOR.topFlower}
+                    alt="Top flower decoration"
+                    fill
+                    sizes="(max-width: 768px) 280px, 320px"
+                    className="object-contain object-top drop-shadow-xs"
+                    priority
+                  />
+                </div>
 
                 {/* DECOR.ornateFrame background/border */}
                 <div className="absolute inset-0 w-full h-full pointer-events-none z-10">
@@ -209,12 +221,12 @@ export default function InvitationSection() {
 
                 {/* Over it: centered text */}
                 <div className="relative z-20 w-[74%] h-[74%] flex flex-col items-center justify-between text-center px-3 py-6 select-none">
-                  {/* Top: JOIN US FOR THE WEDDING OF */}
-                  <div className="pt-2">
-                    <p className="font-playfair text-[9.5px] sm:text-[11px] md:text-xs uppercase tracking-[0.25em] text-[#58000b] font-semibold">
+                  {/* Top: JOIN US FOR THE WEDDING OF (neatly placed below top flower) */}
+                  <div className="pt-8 sm:pt-10 md:pt-11">
+                    <p className="font-playfair text-[9px] sm:text-[10.5px] md:text-xs uppercase tracking-[0.25em] text-[#58000b] font-semibold">
                       JOIN US FOR THE WEDDING OF
                     </p>
-                    <div className="w-10 h-[1px] bg-[#58000b]/40 mx-auto mt-2" />
+                    <div className="w-10 h-[1px] bg-[#58000b]/40 mx-auto mt-1.5" />
                   </div>
 
                   {/* Names in large font-script, wine color #58000b */}

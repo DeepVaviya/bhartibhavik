@@ -13,7 +13,7 @@ export default function HeroSection({ onOpenInvitation }: HeroSectionProps) {
   return (
     <section
       id="married"
-      className="relative w-full h-screen max-h-screen bg-[#380116] text-[#fefdfa] flex flex-col justify-between items-center py-2 sm:py-3 md:py-4 px-4 overflow-hidden select-none"
+      className="relative w-full h-[100dvh] max-h-[100dvh] bg-[#380116] text-[#fefdfa] flex flex-col justify-between items-center py-2 sm:py-3 md:py-4 px-3 sm:px-4 overflow-hidden select-none"
     >
       {/* Top-Left Corner Flower Decoration */}
       <motion.div
@@ -78,8 +78,8 @@ export default function HeroSection({ onOpenInvitation }: HeroSectionProps) {
           </motion.h1>
         </div>
 
-        {/* Central Artwork Container (Large, Prominent, Viewport-Proportional) */}
-        <div className="relative h-[55vh] sm:h-[59vh] md:h-[63vh] max-h-[480px] sm:max-h-[520px] aspect-[0.75/1] flex items-center justify-center my-auto">
+        {/* Central Artwork Container (Scaled up to beautifully fill mobile view & minimize blank space) */}
+        <div className="relative h-[53vh] sm:h-[56vh] md:h-[60vh] max-h-[490px] sm:max-h-[540px] md:max-h-[600px] aspect-[0.75/1] max-w-[90vw] flex items-center justify-center my-auto shrink">
           {/* Layer 1 (z-10): Cream envelope paper filling most of the container */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -147,24 +147,37 @@ export default function HeroSection({ onOpenInvitation }: HeroSectionProps) {
               sizes="(max-width: 768px) 360px, 480px"
             />
           </motion.div>
+
+          {/* Layer 4 (z-25): Warning message matched to envelope pocket width & centered directly on the envelope */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.0, duration: 0.8 }}
+            style={{ willChange: "transform, opacity" }}
+            className="absolute top-[74%] -translate-y-1/2 left-1/2 -translate-x-1/2 w-[86%] sm:w-[88%] max-w-[320px] sm:max-w-[360px] z-25 flex flex-col items-center justify-center text-center px-2 pointer-events-none select-none"
+          >
+            <p className="font-script text-sm sm:text-base md:text-lg text-[#58000b] font-bold leading-snug drop-shadow-xs">
+              Warning: Contains a lifetime of love and adventures!
+            </p>
+          </motion.div>
         </div>
 
-        {/* Bottom Elements Group: Compact & Centered */}
-        <div className="flex flex-col items-center pb-1 sm:pb-2">
+        {/* Bottom Elements Group: Shifted up for immediate 1-screen visibility on mobile */}
+        <div className="flex flex-col items-center pb-2 sm:pb-3 shrink-0 -mt-2 sm:mt-0">
           {/* Small Heart Locket Decoration */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.0, duration: 0.7 }}
+            transition={{ delay: 1.0, duration: 0.6 }}
             style={{ willChange: "transform, opacity" }}
-            className="relative w-9 h-9 sm:w-11 sm:h-11 my-0.5"
+            className="relative w-6 h-6 sm:w-8 sm:h-8 mb-1 sm:mb-1.5"
           >
             <Image
               src={DECOR.heartLocket}
               alt="Heart Locket"
               fill
               className="object-contain drop-shadow"
-              sizes="44px"
+              sizes="32px"
             />
           </motion.div>
 
@@ -178,7 +191,7 @@ export default function HeroSection({ onOpenInvitation }: HeroSectionProps) {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.96 }}
             style={{ willChange: "transform" }}
-            className="mt-1 px-6 py-2 sm:py-2.5 rounded-full border border-[#d4a373] bg-transparent hover:bg-[#d4a373] text-[#fefdfa] hover:text-[#380116] font-playfair text-xs md:text-sm uppercase tracking-[0.25em] transition-all duration-300 cursor-pointer shadow-lg hover:shadow-[0_4px_20px_rgba(212,163,115,0.4)]"
+            className="px-5 py-2 sm:px-6 sm:py-2.5 rounded-full border border-[#d4a373] bg-transparent hover:bg-[#d4a373] text-[#fefdfa] hover:text-[#380116] font-playfair text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.25em] transition-all duration-300 cursor-pointer shadow-lg hover:shadow-[0_4px_20px_rgba(212,163,115,0.4)]"
           >
             CLICK TO OPEN INVITATION
           </motion.button>

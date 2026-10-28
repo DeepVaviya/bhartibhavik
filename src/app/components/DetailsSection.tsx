@@ -76,17 +76,17 @@ export default function DetailsSection() {
           transition={{ duration: 0.7 }}
           className="text-center mb-12"
         >
-          <p className="font-playfair text-[#d4a373] text-sm sm:text-base uppercase tracking-[0.2em] font-semibold mb-2">
+          <p className="font-lucida text-[#d4a373] text-sm sm:text-base uppercase tracking-[0.2em] font-semibold mb-2">
             Venue
           </p>
-          <p className="font-inter text-[#fefdfa]/90 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
+          <p className="font-lucida text-[#fefdfa]/95 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mx-auto">
             {VENUE.address}
           </p>
           <a
             href={VENUE.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block mt-3 font-inter text-[#d4a373] underline decoration-[#d4a373]/50 underline-offset-4 hover:text-[#e8c9a0] transition-colors text-sm"
+            className="inline-block mt-3 font-lucida text-[#d4a373] underline decoration-[#d4a373]/50 underline-offset-4 hover:text-[#e8c9a0] transition-colors text-xs sm:text-sm"
           >
             📍 Click here for Google Maps
           </a>

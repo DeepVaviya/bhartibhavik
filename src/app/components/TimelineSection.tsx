@@ -48,7 +48,7 @@ export default function TimelineSection() {
 
         {/* TIMELINE CONTAINER */}
         <div className="relative w-full pb-8">
-          {/* Vertical dashed line (cream/gold, 2px) down center on desktop, left-4 on mobile */}
+          {/* Vertical dashed line down center on desktop, left-4 on mobile */}
           <div
             className="absolute top-6 bottom-6 left-4 md:left-1/2 -translate-x-1/2 w-0 border-l-2 border-dashed border-[#d4a373]/60 pointer-events-none z-0"
             aria-hidden="true"
@@ -93,7 +93,7 @@ export default function TimelineSection() {
                           </h3>
                         </div>
 
-                        {/* Icon Container: explicit 60x60 or 70x70, rounded-xl, subtle bg-[#2a0110], gold border */}
+                        {/* Icon Container */}
                         <div className="order-1 md:order-2 shrink-0 relative w-[60px] h-[60px] md:w-[70px] md:h-[70px] rounded-xl overflow-hidden bg-[#2a0110] border border-[#d4a373]/50 shadow-[0_4px_20px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#d4a373]">
                           <Image
                             src={event.icon}
@@ -107,7 +107,7 @@ export default function TimelineSection() {
                     )}
                   </div>
 
-                  {/* Dot Marker on the line (w-7 h-7, gold border, cream center) */}
+                  {/* Dot Marker on the line */}
                   <div className="absolute left-4 md:left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 pointer-events-none">
                     <motion.div
                       initial={{ scale: 0, opacity: 0 }}
@@ -138,7 +138,7 @@ export default function TimelineSection() {
                         }}
                         className="pl-16 md:pl-10 flex items-center gap-4 md:gap-5 md:justify-start md:text-left group"
                       >
-                        {/* Icon Container: explicit 60x60 or 70x70, rounded-xl, subtle bg-[#2a0110], gold border */}
+                        {/* Icon Container */}
                         <div className="shrink-0 relative w-[60px] h-[60px] md:w-[70px] md:h-[70px] rounded-xl overflow-hidden bg-[#2a0110] border border-[#d4a373]/50 shadow-[0_4px_20px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:scale-105 group-hover:border-[#d4a373]">
                           <Image
                             src={event.icon}
