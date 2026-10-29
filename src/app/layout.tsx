@@ -47,7 +47,23 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
       </head>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        {/* Netlify Forms build-time detection form (hidden from users, parsed by Netlify) */}
+        <form
+          name="rsvp"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          hidden
+        >
+          <input type="hidden" name="form-name" value="rsvp" />
+          <input type="hidden" name="bot-field" />
+          <input type="text" name="name" />
+          <input type="text" name="attending" />
+          <input type="text" name="guests" />
+          <textarea name="message" />
+        </form>
+        {children}
+      </body>
     </html>
   );
 }
