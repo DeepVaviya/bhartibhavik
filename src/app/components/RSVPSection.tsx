@@ -406,10 +406,12 @@ export default function RSVPSection({ onOpenLoveStory }: RSVPSectionProps) {
                   name="rsvp"
                   method="POST"
                   data-netlify="true"
+                  data-netlify-honeypot="bot-field"
                   onSubmit={handleRsvpSubmit}
                   className="space-y-4 font-inter"
                 >
                   <input type="hidden" name="form-name" value="rsvp" />
+                  <input type="hidden" name="bot-field" />
                   <div>
                     <label className="block text-xs uppercase tracking-wider text-[#380116] font-semibold mb-1">
                       Full Name(s) *
