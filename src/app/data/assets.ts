@@ -46,7 +46,7 @@ export const ICONS = {
 export const photo = (n: number) => `/images/${n}.webp`;
 
 // Total number of available couple photos
-export const TOTAL_PHOTOS = 21;
+export const TOTAL_PHOTOS = 25;
 
 // ─── Couple & Family Info ───
 export const COUPLE = {
@@ -222,6 +222,13 @@ export const EVENTS: Record<string, WeddingEvent> = {
         description: "Choreographed spectacles by loved ones, exciting family nominations, and non-stop dancing!",
         icon: ICONS.sangeet,
       },
+      {
+        id: "d2-dinner",
+        time: "8:00 PM",
+        title: "The Dinner edit",
+        description: "A lavish dinner feast following the celebratory sangeet performances.",
+        icon: ICONS.dinner,
+      },
     ],
   },
   wedding: {
@@ -335,6 +342,7 @@ export const WEDDING_DAYS: readonly WeddingDayTimeline[] = [
       { id: "d2-lunch",     time: "1:00 PM",  title: "Lunch : Jamva no jalso", side: "right", icon: ICONS.dinner },
       { id: "d2-mameru",    time: "2:00 PM",  title: "Laad, Lagan & Mameru", side: "left",  icon: ICONS.phere },
       { id: "d2-sangeet",   time: "7:00 PM",  title: "Family Sangeet - Naach Gaana & Nominations", side: "right", icon: ICONS.sangeet },
+      { id: "d2-dinner",    time: "8:00 PM",  title: "The Dinner edit", side: "left",  icon: ICONS.dinner },
     ],
   },
   {

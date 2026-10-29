@@ -78,18 +78,84 @@ export default function InvitationSection() {
           
           {/* ─────────────────────────────────────────────────────────────
               LEFT COLUMN (~40% width):
-              - Spinning vinyl with circular SVG text overlay
-              - Polaroid photo over DECOR.envelope
+              - Top: Polaroid photo over DECOR.envelope with forever soundtrack message
+              - Middle: Direction arrow pointing down to vinyl disc
+              - Bottom: Spinning vinyl disc shifted slightly right
              ───────────────────────────────────────────────────────────── */}
-          <div className="w-full lg:w-[40%] flex flex-col items-center lg:items-start">
-            {/* Spinning Vinyl Record */}
+          <div className="w-full lg:w-[40%] flex flex-col items-center lg:items-start relative">
+            {/* 1. Polaroid photo with DECOR.envelope behind/underneath (at the top) */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.85, delay: 0.2 }}
+              style={{ willChange: "transform, opacity" }}
+              className="relative w-full max-w-[420px] flex items-center justify-center pt-2"
+            >
+              {/* DECOR.envelope behind/under the polaroid */}
+              <div className="absolute -bottom-4 -left-3 w-[330px] sm:w-[380px] md:w-[410px] h-[230px] sm:h-[265px] md:h-[285px] pointer-events-none opacity-85 z-0">
+                <Image
+                  src={DECOR.envelope}
+                  alt="Vintage open envelope"
+                  fill
+                  sizes="(max-width: 768px) 330px, 410px"
+                  className="object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.6)]"
+                />
+              </div>
+
+              {/* Polaroid Photo: prominent display with message below image */}
+              <motion.div
+                whileHover={{ scale: 1.04, rotate: -4 }}
+                transition={{ duration: 0.3 }}
+                style={{ willChange: "transform" }}
+                className="relative z-10 w-[260px] sm:w-[290px] md:w-[315px] bg-white p-2.5 pb-5 sm:pb-6 shadow-2xl rounded-sm -rotate-7 border border-stone-200"
+              >
+                <div className="relative w-full aspect-[4/5] overflow-hidden bg-stone-100 shadow-inner">
+                  <Image
+                    src={photo(23)}
+                    alt={`${COUPLE.full} celebration`}
+                    fill
+                    sizes="(max-width: 768px) 290px, 315px"
+                    className="object-cover object-[center_15%]"
+                  />
+                </div>
+                <div className="mt-2 text-center px-1">
+                  <p className="font-script text-stone-800 text-sm sm:text-base md:text-lg leading-snug select-none tracking-wide">
+                    Hit play... our forever soundtrack begins here.
+                  </p>
+                  <p className="font-playfair text-stone-500 text-[10px] sm:text-xs tracking-widest uppercase mt-0.5 select-none">
+                    10.02.2027
+                  </p>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* 2. Direction Arrow pointing down from polaroid to vinyl disc */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.85 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.35 }}
+              style={{ willChange: "transform, opacity" }}
+              className="relative mt-2.5 sm:mt-4 self-center translate-x-6 sm:translate-x-10 lg:self-start lg:translate-x-20 w-[100px] sm:w-[120px] md:w-[135px] aspect-[635/657] pointer-events-none z-20"
+            >
+              <Image
+                src={DECOR.direction}
+                alt="Direction pointing to music disc"
+                fill
+                sizes="(max-width: 768px) 120px, 135px"
+                className="object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]"
+              />
+            </motion.div>
+
+            {/* 3. Spinning Vinyl Record (at the bottom, shifted slightly right) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
               style={{ willChange: "transform, opacity" }}
-              className="relative mb-6 self-center lg:self-start lg:ml-6 cursor-pointer group"
+              className="relative self-center translate-x-12 sm:translate-x-16 lg:self-start lg:translate-x-28 cursor-pointer group"
               onClick={toggleMusic}
               title="Click to toggle music playback"
             >
@@ -131,48 +197,6 @@ export default function InvitationSection() {
                 {/* Center vinyl center hole accent */}
                 <div className="absolute inset-0 m-auto w-3.5 h-3.5 rounded-full bg-[#380116] border border-[#d4a373] pointer-events-none z-10" />
               </div>
-            </motion.div>
-
-            {/* Polaroid photo with DECOR.envelope behind/underneath */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.85, delay: 0.2 }}
-              style={{ willChange: "transform, opacity" }}
-              className="relative w-full max-w-[420px] flex items-center justify-center pt-2"
-            >
-              {/* DECOR.envelope behind/under the polaroid */}
-              <div className="absolute -bottom-4 -left-3 w-[330px] sm:w-[380px] md:w-[410px] h-[230px] sm:h-[265px] md:h-[285px] pointer-events-none opacity-85 z-0">
-                <Image
-                  src={DECOR.envelope}
-                  alt="Vintage open envelope"
-                  fill
-                  sizes="(max-width: 768px) 330px, 410px"
-                  className="object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.6)]"
-                />
-              </div>
-
-              {/* Polaroid Photo: increased width for prominent display */}
-              <motion.div
-                whileHover={{ scale: 1.04, rotate: -4 }}
-                transition={{ duration: 0.3 }}
-                style={{ willChange: "transform" }}
-                className="relative z-10 w-[260px] sm:w-[290px] md:w-[315px] bg-white p-2.5 pb-6 sm:pb-8 shadow-2xl rounded-sm -rotate-7 border border-stone-200"
-              >
-                <div className="relative w-full aspect-[4/5] overflow-hidden bg-stone-100 shadow-inner">
-                  <Image
-                    src={photo(2)}
-                    alt={`${COUPLE.full} celebration`}
-                    fill
-                    sizes="(max-width: 768px) 290px, 315px"
-                    className="object-cover"
-                  />
-                </div>
-                <p className="mt-2.5 text-center font-script text-stone-800 text-xl sm:text-2xl select-none tracking-wide">
-                  10.02.2027
-                </p>
-              </motion.div>
             </motion.div>
           </div>
 
@@ -222,15 +246,15 @@ export default function InvitationSection() {
                 {/* Over it: centered text */}
                 <div className="relative z-20 w-[74%] h-[74%] flex flex-col items-center justify-between text-center px-3 py-6 select-none">
                   {/* Top: JOIN US FOR THE WEDDING OF (neatly placed below top flower) */}
-                  <div className="pt-8 sm:pt-10 md:pt-11">
-                    <p className="font-playfair text-[9px] sm:text-[10.5px] md:text-xs uppercase tracking-[0.25em] text-[#58000b] font-semibold">
+                  <div className="pt-10 sm:pt-11 md:pt-12">
+                    <p className="font-playfair text-[11px] sm:text-[12px] md:text-sm uppercase tracking-[0.22em] text-[#58000b] font-semibold leading-relaxed">
                       JOIN US FOR THE WEDDING OF
                     </p>
-                    <div className="w-10 h-[1px] bg-[#58000b]/40 mx-auto mt-1.5" />
+                    <div className="w-12 h-[1px] bg-[#58000b]/40 mx-auto mt-1.5" />
                   </div>
 
-                  {/* Names in large font-script, wine color #58000b */}
-                  <div className="my-auto py-2 flex flex-col items-center leading-tight">
+                  {/* Names in large font-script, wine color #58000b - positioned up with mb-auto so it never overlaps envelope */}
+                  <div className="mt-1 sm:mt-2 mb-auto flex flex-col items-center leading-tight">
                     <span className="font-script text-4xl sm:text-5xl md:text-6xl text-[#58000b]">
                       Bharti
                     </span>
@@ -356,7 +380,7 @@ export default function InvitationSection() {
               />
             </div>
 
-            {/* Heart photo 1: photo(3) clipped into heart shape */}
+            {/* Heart photo 1: photo(24) clipped into heart shape */}
             <motion.div
               whileHover={{ scale: 1.08, zIndex: 30 }}
               transition={{ duration: 0.25 }}
@@ -371,17 +395,17 @@ export default function InvitationSection() {
               >
                 <div className="relative w-full h-full">
                   <Image
-                    src={photo(3)}
-                    alt="Bharti & Bhavik Romance"
+                    src={photo(24)}
+                    alt="Bharti Childhood Memory"
                     fill
                     sizes="(max-width: 768px) 176px, 192px"
-                    className="object-cover object-[center_34%] scale-105"
+                    className="object-cover object-[center_20%] scale-105"
                   />
                 </div>
               </div>
             </motion.div>
 
-            {/* Heart photo 2: photo(4) clipped into heart shape, overlapping slightly */}
+            {/* Heart photo 2: photo(25) clipped into heart shape, overlapping slightly */}
             <motion.div
               whileHover={{ scale: 1.08, zIndex: 30 }}
               transition={{ duration: 0.25 }}
@@ -396,11 +420,11 @@ export default function InvitationSection() {
               >
                 <div className="relative w-full h-full">
                   <Image
-                    src={photo(4)}
-                    alt="Bharti & Bhavik Loving Memory"
+                    src={photo(25)}
+                    alt="Bhavik Childhood Memory"
                     fill
                     sizes="(max-width: 768px) 176px, 192px"
-                    className="object-cover object-[center_86%] scale-105"
+                    className="object-cover object-[center_15%] scale-105"
                   />
                 </div>
               </div>

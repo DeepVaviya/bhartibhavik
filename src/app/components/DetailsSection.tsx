@@ -152,26 +152,17 @@ export default function DetailsSection() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="flex flex-col items-center justify-center mt-12"
+          className="flex flex-col items-center justify-center mt-12 sm:mt-14"
         >
-          <div className="relative w-[160px] xl:w-[200px] aspect-[1.15/1] flex items-center justify-center">
-            {/* <Image
-              src={DECOR.silverTray}
-              alt="Ornate silver frame"
-              fill
-              sizes="200px"
-              className="object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)]"
-            /> */}
-            <div className="relative z-10 flex flex-col items-center justify-center text-center p-3 select-none">
-              <div className="relative w-16 h-16 sm:w-20 sm:h-20 xl:w-22 xl:h-22 drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
-                <Image
-                  src={DECOR.logo}
-                  alt={COUPLE.full}
-                  fill
-                  sizes="88px"
-                  className="object-contain"
-                />
-              </div>
+          <div className="relative w-[220px] sm:w-[260px] md:w-[300px] flex items-center justify-center select-none">
+            <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 xl:w-48 xl:h-48 drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)]">
+              <Image
+                src={DECOR.logo}
+                alt={COUPLE.full}
+                fill
+                sizes="(max-width: 768px) 144px, 192px"
+                className="object-contain"
+              />
             </div>
           </div>
         </motion.div>
