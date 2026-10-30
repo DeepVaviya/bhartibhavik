@@ -103,10 +103,10 @@ export default function FooterSection() {
             For any questions, please get in touch with us at:
           </p>
           <a
-            href="mailto:helpmyguests@wedding.com"
+            href="mailto:bb.weddingdiaries@gmail.com"
             className="font-inter font-medium text-sm sm:text-base text-[#d4a373] hover:text-[#e8c9a0] underline underline-offset-4 decoration-[#d4a373]/60 transition-colors"
           >
-            helpmyguests@wedding.com
+            bb.weddingdiaries@gmail.com
           </a>
         </motion.div>
 
