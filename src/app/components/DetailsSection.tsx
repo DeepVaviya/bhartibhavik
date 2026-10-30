@@ -87,12 +87,12 @@ export default function DetailsSection() {
               href={VENUE.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-[#58000b]/80 hover:bg-[#d4a373] text-[#d4a373] hover:text-[#380116] border border-[#d4a373] hover:border-[#d4a373] font-lucida text-base sm:text-lg font-semibold tracking-wide shadow-[0_4px_16px_rgba(0,0,0,0.45)] hover:shadow-[0_6px_22px_rgba(212,163,115,0.4)] transition-all duration-300 group cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#58000b]/80 hover:bg-[#d4a373] text-[#d4a373] hover:text-[#380116] border border-[#d4a373] hover:border-[#d4a373] font-lucida text-xs sm:text-sm md:text-base font-semibold tracking-wide whitespace-nowrap shadow-[0_4px_16px_rgba(0,0,0,0.45)] hover:shadow-[0_6px_22px_rgba(212,163,115,0.4)] transition-all duration-300 group cursor-pointer"
             >
-              <span className="text-lg sm:text-xl transition-transform group-hover:scale-110">📍</span>
-              <span>Click here for Google Maps</span>
+              <span className="text-sm sm:text-base transition-transform group-hover:scale-110">📍</span>
+              <span className="whitespace-nowrap">Click here for Google Maps</span>
               <svg
-                className="w-4 h-4 sm:w-5 sm:h-5 ml-1 text-[#d4a373] group-hover:text-[#380116] transition-transform group-hover:translate-x-0.5"
+                className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#d4a373] group-hover:text-[#380116] transition-transform group-hover:translate-x-0.5 shrink-0"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
