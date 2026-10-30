@@ -74,25 +74,25 @@ export default function DetailsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7 }}
-          className="text-center mb-12"
+          className="text-center mb-12 sm:mb-16 max-w-3xl mx-auto px-4"
         >
-          <p className="font-lucida text-[#d4a373] text-sm sm:text-base uppercase tracking-[0.2em] font-semibold mb-2">
+          <p className="font-lucida text-[#d4a373] text-base sm:text-lg md:text-xl uppercase tracking-[0.25em] font-semibold mb-3">
             Venue
           </p>
-          <p className="font-lucida text-[#fefdfa]/95 text-sm sm:text-base md:text-lg leading-relaxed max-w-xl mx-auto">
+          <p className="font-lucida text-[#fefdfa] text-lg sm:text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto drop-shadow-sm font-normal">
             {VENUE.address}
           </p>
-          <div className="mt-4 flex justify-center">
+          <div className="mt-5 flex justify-center">
             <a
               href={VENUE.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full bg-[#58000b]/80 hover:bg-[#d4a373] text-[#d4a373] hover:text-[#380116] border border-[#d4a373] hover:border-[#d4a373] font-lucida text-sm sm:text-base font-semibold tracking-wide shadow-[0_4px_16px_rgba(0,0,0,0.45)] hover:shadow-[0_6px_22px_rgba(212,163,115,0.4)] transition-all duration-300 group cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 sm:py-3 rounded-full bg-[#58000b]/80 hover:bg-[#d4a373] text-[#d4a373] hover:text-[#380116] border border-[#d4a373] hover:border-[#d4a373] font-lucida text-base sm:text-lg font-semibold tracking-wide shadow-[0_4px_16px_rgba(0,0,0,0.45)] hover:shadow-[0_6px_22px_rgba(212,163,115,0.4)] transition-all duration-300 group cursor-pointer"
             >
-              <span className="text-base sm:text-lg transition-transform group-hover:scale-110">📍</span>
+              <span className="text-lg sm:text-xl transition-transform group-hover:scale-110">📍</span>
               <span>Click here for Google Maps</span>
               <svg
-                className="w-4 h-4 ml-0.5 text-[#d4a373] group-hover:text-[#380116] transition-transform group-hover:translate-x-0.5"
+                className="w-4 h-4 sm:w-5 sm:h-5 ml-1 text-[#d4a373] group-hover:text-[#380116] transition-transform group-hover:translate-x-0.5"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
