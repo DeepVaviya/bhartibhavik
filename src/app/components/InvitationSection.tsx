@@ -159,7 +159,7 @@ export default function InvitationSection() {
               onClick={toggleMusic}
               title="Click to toggle music playback"
             >
-              <div className="relative w-[140px] h-[140px] md:w-[170px] md:h-[170px]">
+              <div className="relative w-[150px] h-[150px] md:w-[180px] md:h-[180px]">
                 {/* Disc spinning animation with will-change: transform for 60fps GPU rendering */}
                 <div
                   style={{ willChange: "transform" }}
@@ -169,12 +169,12 @@ export default function InvitationSection() {
                     src={DECOR.musicDisc}
                     alt="Spinning vinyl record"
                     fill
-                    sizes="(max-width: 768px) 140px, 170px"
+                    sizes="(max-width: 768px) 150px, 180px"
                     className="object-contain"
                   />
                 </div>
 
-                {/* Circular SVG textPath overlay in gold */}
+                {/* Circular SVG textPath overlay in white */}
                 <div
                   style={{ willChange: "transform" }}
                   className="absolute inset-0 pointer-events-none flex items-center justify-center"
@@ -186,9 +186,9 @@ export default function InvitationSection() {
                         d="M 80, 80 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"
                       />
                     </defs>
-                    <text className="font-playfair text-[9px] uppercase fill-[#d4a373] tracking-[0.24em] font-semibold">
+                    <text className="font-playfair text-[8px] sm:text-[8.5px] uppercase fill-white tracking-[0.2em] font-semibold drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
                       <textPath href="#vinylCirclePath" startOffset="50%" textAnchor="middle">
-                        {isPlaying ? `♪ ${SONG.title} • ${SONG.artist} ♪` : "★ TAP TO PLAY • TAP TO PLAY ★"}
+                        {isPlaying ? `♪ ${SONG.title} • ${SONG.artist} ♪` : "★ TAP TO PLAY AND KEEP SCROLLING ★"}
                       </textPath>
                     </text>
                   </svg>
