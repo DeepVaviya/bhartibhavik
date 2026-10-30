@@ -34,7 +34,10 @@ export const DECOR = {
 
 // ─── Timeline event icons (vector WebP) ───
 export const ICONS = {
-  baraat: "/bg-images/baarat-icon.webp",
+  baraat: "/bg-images/baarat-o-clock.webp",
+  haldi: "/bg-images/phool-ki-haldi.webp",
+  guestArrival: "/bg-images/guest-arrival.webp",
+  garba: "/bg-images/garba.webp",
   phere: "/bg-images/phere-icon.webp",
   varmala: "/bg-images/varmala-icon.webp",
   sangeet: "/bg-images/sangeet-icon.webp",
@@ -108,14 +111,14 @@ export const EVENTS: Record<string, WeddingEvent> = {
         time: "10:00 AM",
         title: "Guest Arrival & Check-In",
         description: "Warm traditional welcome, check-in, and welcome refreshments as guests arrive.",
-        icon: ICONS.dinner,
+        icon: ICONS.guestArrival,
       },
       {
         id: "d1-haldi",
         time: "12:00 PM",
         title: "Phool Ki Haldi - petal party",
         description: "Auspicious turmeric ritual showered with fresh yellow marigold and rose petals.",
-        icon: ICONS.varmala,
+        icon: ICONS.haldi,
       },
       {
         id: "d1-carnival",
@@ -150,7 +153,7 @@ export const EVENTS: Record<string, WeddingEvent> = {
         time: "7:00 PM",
         title: "Garba & Glitz",
         description: "Pick up your dandiya sticks for concentric circles of high-energy Raas Garba swirls.",
-        icon: ICONS.sangeet,
+        icon: ICONS.garba,
       },
       {
         id: "d1-dinner",
@@ -322,11 +325,11 @@ export const WEDDING_DAYS: readonly WeddingDayTimeline[] = [
     dayName: "Monday",
     title: "Haldi & Garba",
     events: [
-      { id: "d1-arrival", time: "10:00 AM", title: "Guest Arrival & Check-In", side: "right", icon: ICONS.dinner },
-      { id: "d1-haldi",   time: "12:00 PM", title: "Phool Ki Haldi - petal party", side: "left",  icon: ICONS.varmala },
+      { id: "d1-arrival", time: "10:00 AM", title: "Guest Arrival & Check-In", side: "right", icon: ICONS.guestArrival },
+      { id: "d1-haldi",   time: "12:00 PM", title: "Phool Ki Haldi - petal party", side: "left",  icon: ICONS.haldi },
       { id: "d1-carnival", time: "1:00 PM",  title: "Carnival- The Masti Mania", side: "right", icon: ICONS.sangeet },
       { id: "d1-lunch",   time: "2:00 PM",  title: "Lunch,laughs & Love", side: "left",  icon: ICONS.dinner },
-      { id: "d1-garba",   time: "7:00 PM",  title: "Garba & Glitz", side: "right", icon: ICONS.sangeet },
+      { id: "d1-garba",   time: "7:00 PM",  title: "Garba & Glitz", side: "right", icon: ICONS.garba },
       { id: "d1-dinner",  time: "8:00 PM",  title: "Dinner Shinner", side: "left",  icon: ICONS.dinner },
     ],
   },

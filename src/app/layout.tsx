@@ -30,6 +30,15 @@ export const metadata: Metadata = {
   title: "Bharti & Bhavik Wedding Invitation",
   description:
     "You are cordially invited to celebrate the wedding of Bharti & Bhavik",
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: [
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
 };
 
 export default function RootLayout({
@@ -43,6 +52,9 @@ export default function RootLayout({
       className={`${playfair.variable} ${greatVibes.variable} ${inter.variable} ${cormorant.variable} antialiased`}
     >
       <head>
+        <link rel="icon" href="/icon.png" type="image/png" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="apple-touch-icon" href="/apple-icon.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />

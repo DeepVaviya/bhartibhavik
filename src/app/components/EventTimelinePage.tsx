@@ -234,13 +234,13 @@ export default function EventTimelinePage({
                             </div>
 
                             {/* Milestone Icon Container */}
-                            <div className="order-1 md:order-2 shrink-0 relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden bg-[#2a0110] border border-[#d4a373]/60 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex items-center justify-center p-2.5">
+                            <div className="order-1 md:order-2 shrink-0 relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden bg-[#2a0110] border border-[#d4a373]/60 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex items-center justify-center p-1">
                               <Image
                                 src={item.icon}
                                 alt={item.title}
                                 fill
                                 sizes="64px"
-                                className="object-contain p-2"
+                                className="object-contain p-0.5"
                               />
                             </div>
                           </div>
@@ -259,13 +259,13 @@ export default function EventTimelinePage({
                         {!isLeft && (
                           <div className="pl-16 md:pl-8 flex items-center gap-4 md:gap-5 md:justify-start md:text-left">
                             {/* Milestone Icon Container */}
-                            <div className="shrink-0 relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden bg-[#2a0110] border border-[#d4a373]/60 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex items-center justify-center p-2.5">
+                            <div className="shrink-0 relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden bg-[#2a0110] border border-[#d4a373]/60 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex items-center justify-center p-1">
                               <Image
                                 src={item.icon}
                                 alt={item.title}
                                 fill
                                 sizes="64px"
-                                className="object-contain p-2"
+                                className="object-contain p-0.5"
                               />
                             </div>
 

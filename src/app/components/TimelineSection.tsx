@@ -100,7 +100,7 @@ export default function TimelineSection() {
                             alt={event.title}
                             fill
                             sizes="(max-width: 768px) 60px, 70px"
-                            className="object-contain p-1.5"
+                            className="object-contain p-0.5"
                           />
                         </div>
                       </motion.div>
@@ -145,7 +145,7 @@ export default function TimelineSection() {
                             alt={event.title}
                             fill
                             sizes="(max-width: 768px) 60px, 70px"
-                            className="object-contain p-1.5"
+                            className="object-contain p-0.5"
                           />
                         </div>
 
