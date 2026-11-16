@@ -154,6 +154,22 @@ export default function FooterSection() {
           </svg>
           <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#d4a373]" />
         </div>
+
+        {/* Creator / Developer Credit & Inquiries */}
+        <div className="mt-8 pt-6 pb-4 border-t border-[#d4a373]/15 w-full flex flex-col items-center text-center select-none">
+          <p className="font-inter text-xs text-[#fefdfa]/75 tracking-wider">
+            Made with ❤️ by <span className="text-[#fefdfa] font-medium">Deep Vaviya</span>
+          </p>
+          <p className="font-inter text-[11px] sm:text-xs text-[#fefdfa]/55 mt-1.5">
+            Want a personalized digital wedding invitation website?{" "}
+            <a
+              href="mailto:deepvaviya16@gmail.com?subject=Inquiry%20for%20Wedding%20Invitation%20Website"
+              className="text-[#d4a373] hover:text-[#fefdfa] underline decoration-[#d4a373]/50 hover:decoration-[#fefdfa] underline-offset-2 transition-colors font-medium ml-1"
+            >
+              deepvaviya16@gmail.com
+            </a>
+          </p>
+        </div>
       </div>
 
     </footer>
